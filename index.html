@@ -200,4 +200,4 @@ updateStyle();updateWorkflow();renderCharacters();renderBook();
 try{let saved=localStorage.getItem(DB);if(saved)load(JSON.parse(saved));else{let old=localStorage.getItem('story');if(old)$('story').value=old}}catch{status('notice','Ancien projet non lisible.')}
 renderScenes();quote();showClips();
 </script>
-</body></html>
+<section><button type="button" id="backendCheck">Vérifier les moteurs vidéo</button><p id="backendStatus" role="status">Connexion non vérifiée.</p></section><script>document.getElementById('backendCheck').onclick=async()=>{const s=document.getElementById('backendStatus');try{const r=await fetch('/health',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(d.ok!==true)throw Error();s.textContent='Serveur connecté. '+(d.paidEnabled?'Gemini activé.':'Gemini verrouillé.')+' Moteurs gratuits non validés.'}catch{s.textContent='Serveur indisponible : aucun moteur confirmé.'}};</script></body></html>
