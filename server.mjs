@@ -5,6 +5,7 @@ const json=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application
 http.createServer(async(req,res)=>{try{
 const u=new URL(req.url,'http://localhost');
 if(req.method==='GET'&&u.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(await readFile(new URL('./index.html',import.meta.url)))}
+if(req.method==='GET'&&['/fond.jpg','/miloud-tete.jpg','/salma-tete.jpg'].includes(u.pathname)){const bytes=await readFile(new URL('.'+u.pathname,import.meta.url));res.writeHead(200,{'Content-Type':'image/jpeg','Cache-Control':'public, max-age=3600'});return res.end(bytes)}
 if(req.method==='GET'&&u.pathname==='/engines')return json(res,200,{engines:[{id:'flux',type:'image',name:'FLUX.1 Schnell',configured:!!process.env.FLUX_FREE_ENDPOINT},{id:'sd',type:'image',name:'Stable Diffusion',configured:!!process.env.SD_FREE_ENDPOINT},{id:'ltx',type:'video',name:'LTX',configured:!!process.env.LTX_FREE_ENDPOINT},{id:'wan',type:'video',name:'Wan',configured:!!process.env.WAN_FREE_ENDPOINT}],note:'Configuration ne signifie pas disponibilité GPU.'});
 if(req.method==='POST'&&u.pathname==='/free-generate'){
 return json(res,503,{erreur:'Aucun fournisseur gratuit validé pour la génération automatique.'});
